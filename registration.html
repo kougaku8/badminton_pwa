@@ -1692,9 +1692,7 @@
 
           const heading = document.createElement("div");
           heading.className = "activity-title";
-          heading.textContent = [dateText, timeText, title]
-            .filter(Boolean)
-            .join(" ");
+          heading.textContent = [title, timeText].filter(Boolean).join(" ");
 
           const top = document.createElement("div");
           top.className = "activity-top";
