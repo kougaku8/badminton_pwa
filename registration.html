@@ -1677,94 +1677,30 @@
           const item = document.createElement("div");
 
           item.className = "activity-item";
-
           item.dataset.id = activityID;
 
-          item.innerHTML = `
-            <div class="activity-top">
-              <input
-                class="activity-checkbox"
-                type="checkbox"
-                value="${escapeHtml(activityID)}"
-              >
+          const dateText = date ? formatDate(date).slice(5) : "";
 
-              <div class="activity-title">
-                🏸
-                ${escapeHtml(title)}
-              </div>
-            </div>
+          const timeText = startTime
+            ? formatTime(startTime) + (endTime ? "–" + formatTime(endTime) : "")
+            : "";
 
-            <div class="activity-info">
+          const checkbox = document.createElement("input");
+          checkbox.className = "activity-checkbox";
+          checkbox.type = "checkbox";
+          checkbox.value = activityID;
 
-              ${
-                date
-                  ? `
-                    <div class="activity-info-row">
-                      📅
-                      ${escapeHtml(t("activityDate"))}：
-                      ${escapeHtml(formatDate(date))}
-                    </div>
-                  `
-                  : ""
-              }
+          const heading = document.createElement("div");
+          heading.className = "activity-title";
+          heading.textContent = [dateText, timeText, title]
+            .filter(Boolean)
+            .join(" ");
 
-              ${
-                startTime
-                  ? `
-                    <div class="activity-info-row">
-                      ⏰
-                      ${escapeHtml(t("activityTime"))}：
-                      ${escapeHtml(formatTime(startTime))}
-                      ${endTime ? " ～ " + escapeHtml(formatTime(endTime)) : ""}
-                    </div>
-                  `
-                  : ""
-              }
+          const top = document.createElement("div");
+          top.className = "activity-top";
+          top.append(checkbox, heading);
 
-              ${
-                activity.VenueName
-                  ? `
-                    <div class="activity-info-row">
-                      📍
-                      ${escapeHtml(activity.VenueName)}
-                    </div>
-                  `
-                  : ""
-              }
-
-              ${
-                capacity
-                  ? `
-                    <div class="activity-info-row">
-                      👥
-                      ${escapeHtml(t("capacity"))}：
-                      ${escapeHtml(capacity)}
-                    </div>
-                  `
-                  : ""
-              }
-
-              ${
-                fee !== ""
-                  ? `
-                    <div class="activity-info-row">
-                      💴
-                      ${escapeHtml(t("fee"))}：
-                      ${escapeHtml(fee)}
-                    </div>
-                  `
-                  : ""
-              }
-
-            </div>
-          `;
-
-          const checkbox = item.querySelector(".activity-checkbox");
-
-          /*
-           * 从活动详情进入：
-           * 自动选择当前活动
-           */
+          item.appendChild(top);
 
           if (currentActivityID && activityID === currentActivityID) {
             checkbox.checked = true;
